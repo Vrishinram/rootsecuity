@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { motion } from "motion/react";
 import { ShieldAlert, Bug, Lock, Upload, Eye, Globe, KeyRound, FileDown, Terminal, ExternalLink } from "lucide-react";
 
 export const Route = createFileRoute("/")({
