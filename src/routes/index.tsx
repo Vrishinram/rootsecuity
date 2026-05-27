@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "motion/react";
-import { ShieldAlert, Bug, Lock, Upload, Eye, Globe, KeyRound, FileDown, Terminal, Github } from "lucide-react";
+import { ShieldAlert, Bug, Lock, Upload, Eye, Globe, KeyRound, FileDown, Terminal, ExternalLink } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -248,7 +248,7 @@ scan('http://testphp.vulnweb.com/')`}
               <FileDown className="w-3 h-3" /> PDF Report
             </a>
             <a href="https://owasp.org/www-project-top-ten/" target="_blank" rel="noreferrer" className="hover:text-primary inline-flex items-center gap-1">
-              <Github className="w-3 h-3" /> OWASP
+              <ExternalLink className="w-3 h-3" /> OWASP
             </a>
           </div>
         </div>
