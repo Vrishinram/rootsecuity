@@ -55,7 +55,13 @@ const vulns: {
     mitigation: "Min 12 chars, HaveIBeenPwned check, passphrases, throttle logins, MFA mandatory for admins." },
 ];
 
-const modules = ["Login & Registration", "User Dashboard", "File Upload", "Payment Integration", "Admin Panel"];
+const modules = [
+  { label: "Login & Registration", to: "/app/login" as const },
+  { label: "User Dashboard", to: "/app/dashboard" as const },
+  { label: "File Upload", to: "/app/upload" as const },
+  { label: "Payment Integration", to: "/app/payment" as const },
+  { label: "Admin Panel", to: "/app/admin" as const },
+];
 
 function Index() {
   return (
