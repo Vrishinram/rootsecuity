@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { motion } from "motion/react";
 import { ShieldAlert, Bug, Lock, Upload, Eye, Globe, KeyRound, FileDown, Terminal, ExternalLink } from "lucide-react";
 
 export const Route = createFileRoute("/")({
@@ -86,11 +85,7 @@ function Index() {
 
       {/* Hero */}
       <section className="max-w-6xl mx-auto px-6 pt-20 pb-16">
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-        >
+        <div>
           <div className="mono text-xs text-primary mb-4">// OWASP TOP 10 · INDIVIDUAL TASK</div>
           <h1 className="text-5xl md:text-7xl font-bold tracking-tight leading-[1.05]">
             Security<br />
@@ -121,7 +116,7 @@ function Index() {
               launch_demo() →
             </Link>
           </div>
-        </motion.div>
+        </div>
 
         {/* Stat strip */}
         <div className="mt-14 grid grid-cols-2 md:grid-cols-4 gap-px bg-border rounded-xl overflow-hidden border border-border">
@@ -152,12 +147,8 @@ function Index() {
           {vulns.map((v, i) => {
             const Icon = v.icon;
             return (
-              <motion.article
+              <article
                 key={v.name}
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.4, delay: i * 0.05 }}
                 className="group rounded-xl border border-border bg-card p-6 hover:border-primary/50 transition relative overflow-hidden"
               >
                 <div className="absolute -top-12 -right-12 w-32 h-32 rounded-full bg-primary/5 group-hover:bg-primary/10 transition" />
@@ -190,7 +181,7 @@ function Index() {
                     <dd className="text-foreground/85">{v.mitigation}</dd>
                   </div>
                 </dl>
-              </motion.article>
+              </article>
             );
           })}
         </div>
