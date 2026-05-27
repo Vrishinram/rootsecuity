@@ -85,11 +85,7 @@ function Index() {
 
       {/* Hero */}
       <section className="max-w-6xl mx-auto px-6 pt-20 pb-16">
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-        >
+        <div>
           <div className="mono text-xs text-primary mb-4">// OWASP TOP 10 · INDIVIDUAL TASK</div>
           <h1 className="text-5xl md:text-7xl font-bold tracking-tight leading-[1.05]">
             Security<br />
@@ -120,7 +116,7 @@ function Index() {
               launch_demo() →
             </Link>
           </div>
-        </motion.div>
+        </div>
 
         {/* Stat strip */}
         <div className="mt-14 grid grid-cols-2 md:grid-cols-4 gap-px bg-border rounded-xl overflow-hidden border border-border">
