@@ -181,7 +181,7 @@ function Index() {
                     <dd className="text-foreground/85">{v.mitigation}</dd>
                   </div>
                 </dl>
-              </motion.article>
+              </article>
             );
           })}
         </div>
