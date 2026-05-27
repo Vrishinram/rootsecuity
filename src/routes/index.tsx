@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import { ShieldAlert, Bug, Lock, Upload, Eye, Globe, KeyRound, FileDown, Terminal, ExternalLink } from "lucide-react";
 
@@ -55,7 +55,13 @@ const vulns: {
     mitigation: "Min 12 chars, HaveIBeenPwned check, passphrases, throttle logins, MFA mandatory for admins." },
 ];
 
-const modules = ["Login & Registration", "User Dashboard", "File Upload", "Payment Integration", "Admin Panel"];
+const modules = [
+  { label: "Login & Registration", to: "/app/login" as const },
+  { label: "User Dashboard", to: "/app/dashboard" as const },
+  { label: "File Upload", to: "/app/upload" as const },
+  { label: "Payment Integration", to: "/app/payment" as const },
+  { label: "Admin Panel", to: "/app/admin" as const },
+];
 
 function Index() {
   return (
@@ -97,10 +103,23 @@ function Index() {
 
           <div className="mt-8 flex flex-wrap gap-2">
             {modules.map((m) => (
-              <span key={m} className="mono text-xs px-3 py-1.5 rounded-full border border-border bg-card/60 text-muted-foreground">
-                {m}
-              </span>
+              <Link
+                key={m.to}
+                to={m.to}
+                className="mono text-xs px-3 py-1.5 rounded-full border border-border bg-card/60 text-muted-foreground hover:border-primary hover:text-primary transition"
+              >
+                {m.label} →
+              </Link>
             ))}
+          </div>
+
+          <div className="mt-6">
+            <Link
+              to="/app/login"
+              className="inline-flex items-center gap-2 mono text-sm px-5 py-3 rounded-md bg-primary text-primary-foreground hover:opacity-90 transition"
+            >
+              launch_demo() →
+            </Link>
           </div>
         </motion.div>
 
