@@ -147,12 +147,8 @@ function Index() {
           {vulns.map((v, i) => {
             const Icon = v.icon;
             return (
-              <motion.article
+              <article
                 key={v.name}
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.4, delay: i * 0.05 }}
                 className="group rounded-xl border border-border bg-card p-6 hover:border-primary/50 transition relative overflow-hidden"
               >
                 <div className="absolute -top-12 -right-12 w-32 h-32 rounded-full bg-primary/5 group-hover:bg-primary/10 transition" />
