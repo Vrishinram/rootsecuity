@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import { ShieldAlert, Bug, Lock, Upload, Eye, Globe, KeyRound, FileDown, Terminal, ExternalLink } from "lucide-react";
 
@@ -97,10 +97,23 @@ function Index() {
 
           <div className="mt-8 flex flex-wrap gap-2">
             {modules.map((m) => (
-              <span key={m} className="mono text-xs px-3 py-1.5 rounded-full border border-border bg-card/60 text-muted-foreground">
-                {m}
-              </span>
+              <Link
+                key={m.to}
+                to={m.to}
+                className="mono text-xs px-3 py-1.5 rounded-full border border-border bg-card/60 text-muted-foreground hover:border-primary hover:text-primary transition"
+              >
+                {m.label} →
+              </Link>
             ))}
+          </div>
+
+          <div className="mt-6">
+            <Link
+              to="/app/login"
+              className="inline-flex items-center gap-2 mono text-sm px-5 py-3 rounded-md bg-primary text-primary-foreground hover:opacity-90 transition"
+            >
+              launch_demo() →
+            </Link>
           </div>
         </motion.div>
 
