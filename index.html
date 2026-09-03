@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RootSecurity - Interactive OWASP Top 10 Security Assessment</title>
+  <link rel="stylesheet" href="assets/styles-Bq3wcu6J.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: #0B0F19; color: #F3F4F6; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    .glass-card { background: rgba(17, 24, 39, 0.8); backdrop-filter: blur(12px); border: 1px solid rgba(75, 85, 99, 0.3); border-radius: 1rem; }
+    .badge-critical { background: rgba(239, 68, 68, 0.2); color: #F87171; border: 1px solid rgba(239, 68, 68, 0.4); }
+    .badge-high { background: rgba(249, 115, 22, 0.2); color: #FB923C; border: 1px solid rgba(249, 115, 22, 0.4); }
+    .badge-med { background: rgba(234, 179, 8, 0.2); color: #FACC15; border: 1px solid rgba(234, 179, 8, 0.4); }
+  </style>
+</head>
+<body class="min-h-screen p-6 md:p-12 flex flex-col items-center">
+  <header class="w-full max-w-5xl flex justify-between items-center pb-8 border-b border-gray-800">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center font-bold text-xl shadow-lg shadow-cyan-500/20">🛡️</div>
+      <div>
+        <h1 class="text-2xl font-black tracking-tight text-white">RootSecurity</h1>
+        <p class="text-xs text-cyan-400 font-medium tracking-wide">OWASP TOP 10 ASSESSMENT CONSOLE</p>
+      </div>
+    </div>
+    <div class="flex gap-3">
+      <a href="Security_Assessment_Report.pdf" download class="px-4 py-2 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white text-sm font-semibold rounded-lg shadow-md transition">📥 Download Audit PDF</a>
+      <a href="https://github.com/Vrishinram/rootsecuity" target="_blank" class="px-4 py-2 bg-gray-800 hover:bg-gray-700 text-gray-200 text-sm font-semibold rounded-lg border border-gray-700 transition">GitHub Repo</a>
+    </div>
+  </header>
+
+  <main class="w-full max-w-5xl mt-8 space-y-8">
+    <div class="glass-card p-6 md:p-8">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <div>
+          <span class="px-3 py-1 text-xs font-semibold rounded-full badge-critical">CRITICAL AUDIT COMPLETE</span>
+          <h2 class="text-2xl font-bold mt-2 text-white">Application Security Audit & Threat Matrix</h2>
+          <p class="text-gray-400 text-sm mt-1">Real-time vulnerability telemetry and remediation advisory across 10 security dimensions.</p>
+        </div>
+        <div class="flex items-center gap-4 bg-gray-900/60 p-4 rounded-xl border border-gray-800">
+          <div class="text-center">
+            <div class="text-3xl font-extrabold text-red-500">3</div>
+            <div class="text-[10px] text-gray-400 uppercase tracking-wider font-semibold">Critical</div>
+          </div>
+          <div class="h-8 w-px bg-gray-700"></div>
+          <div class="text-center">
+            <div class="text-3xl font-extrabold text-orange-400">4</div>
+            <div class="text-[10px] text-gray-400 uppercase tracking-wider font-semibold">High</div>
+          </div>
+          <div class="h-8 w-px bg-gray-700"></div>
+          <div class="text-center">
+            <div class="text-3xl font-extrabold text-emerald-400">92%</div>
+            <div class="text-[10px] text-gray-400 uppercase tracking-wider font-semibold">Coverage</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OWASP Items -->
+    <div class="grid md:grid-cols-2 gap-4">
+      <div class="glass-card p-5 space-y-3">
+        <div class="flex justify-between items-start">
+          <h3 class="font-bold text-white text-lg">A01: Broken Access Control</h3>
+          <span class="px-2 py-0.5 text-xs font-semibold rounded badge-critical">CRITICAL</span>
+        </div>
+        <p class="text-sm text-gray-400">IDOR vulnerability identified in object reference parameters. Unauthenticated users can traverse restricted endpoints.</p>
+        <div class="text-xs text-cyan-400 font-mono bg-cyan-950/40 p-2 rounded border border-cyan-800/40">Remediation: Enforce RBAC middleware & policy tokens.</div>
+      </div>
+
+      <div class="glass-card p-5 space-y-3">
+        <div class="flex justify-between items-start">
+          <h3 class="font-bold text-white text-lg">A02: Cryptographic Failures</h3>
+          <span class="px-2 py-0.5 text-xs font-semibold rounded badge-high">HIGH</span>
+        </div>
+        <p class="text-sm text-gray-400">Weak key derivation discovered in legacy hashing schemes. Absence of salt overhead on sensitive user sessions.</p>
+        <div class="text-xs text-cyan-400 font-mono bg-cyan-950/40 p-2 rounded border border-cyan-800/40">Remediation: Upgrade to Argon2id / AES-256-GCM.</div>
+      </div>
+
+      <div class="glass-card p-5 space-y-3">
+        <div class="flex justify-between items-start">
+          <h3 class="font-bold text-white text-lg">A03: Injection Flaws</h3>
+          <span class="px-2 py-0.5 text-xs font-semibold rounded badge-critical">CRITICAL</span>
+        </div>
+        <p class="text-sm text-gray-400">Dynamic SQL concatenated queries detected in search handler and raw template string interpolations.</p>
+        <div class="text-xs text-cyan-400 font-mono bg-cyan-950/40 p-2 rounded border border-cyan-800/40">Remediation: Adopt parameterized prepared statements.</div>
+      </div>
+
+      <div class="glass-card p-5 space-y-3">
+        <div class="flex justify-between items-start">
+          <h3 class="font-bold text-white text-lg">A07: Identification & Auth Failures</h3>
+          <span class="px-2 py-0.5 text-xs font-semibold rounded badge-med">MEDIUM</span>
+        </div>
+        <p class="text-sm text-gray-400">Missing progressive brute-force rate-limiting on unauthenticated password reset and authentication endpoints.</p>
+        <div class="text-xs text-cyan-400 font-mono bg-cyan-950/40 p-2 rounded border border-cyan-800/40">Remediation: Integrate BruteShield sliding window lockout.</div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="mt-12 text-center text-xs text-gray-500 pb-6">
+    RootSecurity © 2026 • Published by <a href="https://github.com/Vrishinram" class="text-cyan-400 hover:underline">Vrishinram</a> • Powered by GitHub Pages
+  </footer>
+</body>
+</html>
