@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:070B14,50:0F2922,100:00D4AA&height=210&section=header&text=RootSecurity&fontSize=50&fontColor=FFFFFF&fontAlignY=38&desc=Interactive%20OWASP%20Top%2010%20Security%20Assessment%20%26%20Audit%20Report&descAlignY=58&descSize=16" width="100%" alt="RootSecurity Banner"/>
+<img src="docs/banner.svg" width="100%" alt="RootSecurity Banner"/>
 
 <p>
   <strong>An interactive OWASP Top 10 web security assessment platform and downloadable PDF audit report mapping 7 vulnerabilities across 5 startup web app attack surfaces.</strong>
@@ -156,6 +156,6 @@ rootsecuity/
   <a href="https://portfolio-vrishinrams-projects.vercel.app"><img src="https://img.shields.io/badge/Portfolio-00D4AA?style=for-the-badge&logo=googlechrome&logoColor=black" alt="Portfolio"/></a>
 </p>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:070B14,50:0F2922,100:00D4AA&height=90&section=footer" width="100%" alt="Footer Wave"/>
+<img src="docs/footer.svg" width="100%" alt="Footer Wave"/>
 
 </div>
